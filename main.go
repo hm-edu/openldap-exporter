@@ -199,6 +199,7 @@ const (
 	mdbFreePages      = "olmMDBPagesFree"
 	mdbUsedPages      = "olmMDBPagesUsed"
 	mdbMaxPages       = "olmMDBPagesMax"
+	mdbEntries        = "olmMDBEntries"
 )
 
 type query struct {
@@ -300,6 +301,14 @@ var (
 		},
 		[]string{"context"},
 	)
+	entriesGauge = prometheus.NewGaugeVec(
+		prometheus.GaugeOpts{
+			Subsystem: "openldap",
+			Name:      "entries",
+			Help:      help(baseDN, objectClass(monitoredDatabase), mdbEntries),
+		},
+		[]string{"context"},
+	)
 	queries = []*query{
 		{
 			baseDN:       baseDN,
@@ -359,6 +368,15 @@ var (
 			metric:         pagesMaxGauge,
 			setData:        setValueDb,
 		},
+		{
+			baseDN:         dbBaseDN,
+			scope:          ldap.ScopeWholeSubtree,
+			searchFilter:   objectClass(monitoredDatabase),
+			searchAttr:     mdbEntries,
+			additionalAttr: []string{"namingContexts"},
+			metric:         entriesGauge,
+			setData:        setValueDb,
+		},
 	}
 )
 
@@ -372,6 +390,7 @@ func init() {
 		pagesFreeGauge,
 		pagesUsedGauge,
 		pagesMaxGauge,
+		entriesGauge,
 		scrapeCounter,
 		bindCounter,
 		dialCounter,

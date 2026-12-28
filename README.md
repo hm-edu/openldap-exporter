@@ -207,7 +207,7 @@ openldap_replication_delta > 300
 
 ## MDB monitoring
 
-MDB page data is collected automatically from `cn=Databases,cn=Monitor` when the OpenLDAP monitor backend exposes `olmMDBDatabase` entries. No extra exporter flags are required beyond normal monitor access.
+MDB page and entry data is collected automatically from `cn=Databases,cn=Monitor` when the OpenLDAP monitor backend exposes `olmMDBDatabase` entries. No extra exporter flags are required beyond normal monitor access.
 
 Example `/metrics` output:
 
@@ -215,9 +215,10 @@ Example `/metrics` output:
 openldap_pages_free{context="dc=example,dc=org"} 1024
 openldap_pages_used{context="dc=example,dc=org"} 24576
 openldap_pages_max{context="dc=example,dc=org"} 1048576
+openldap_entries{context="dc=example,dc=org"} 4096
 ```
 
-The `context` label is the database naming context. The values come from `olmMDBPagesFree`, `olmMDBPagesUsed`, and `olmMDBPagesMax`.
+The `context` label is the database naming context. The values come from `olmMDBPagesFree`, `olmMDBPagesUsed`, `olmMDBPagesMax`, and `olmMDBEntries`.
 
 Useful PromQL examples:
 
